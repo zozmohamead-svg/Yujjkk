@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان شامل</title>
+<style>
+  body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+  h1 { text-align: center; color: #333; }
+  #examForm { display: none; margin-top: 20px; }
+  .question { margin-bottom: 15px; background: #fff; padding: 10px; border-radius: 8px; }
+  button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>امتحان شامل للطلاب</h1>
+
+<div id="loginDiv">
+  <label>ادخل كود الطالب:</label>
+  <input type="text" id="studentCode" placeholder="كود الطالب">
+  <button onclick="checkCode()">دخول الامتحان</button>
+</div>
+
+<form id="examForm">
+  <h2 id="welcomeName"></h2>
+
+  <div class="question">
+    <p>1. أي مما يلي يمثل التفسير الأدق لمصطلح "تكنولوجيا النانو"؟</p>
+    <input type="radio" name="q1" value="أ"> أ) دراسة الأقزام في العصور اليونانية القديمة<br>
+    <input type="radio" name="q1" value="ب"> ب) التطبيق العملي للتحكم في المواد متناهية الصغر<br>
+    <input type="radio" name="q1" value="ج"> ج) قياس أطوال المواد باستخدام المتر التقليدي<br>
+    <input type="radio" name="q1" value="د"> د) دراسة الجزيئات الكبيرة في حالتها العادية<br>
+  </div>
+
+  <div class="question">
+    <p>2. أي من الخصائص التالية "لا" تتغير عادة عند تحول المادة إلى مقياس النانو؟</p>
+    <input type="radio" name="q2" value="أ"> أ) التوصيل الكهربائي<br>
+    <input type="radio" name="q2" value="ب"> ب) اللون<br>
+    <input type="radio" name="q2" value="ج"> ج) درجة الانصهار<br>
+    <input type="radio" name="q2" value="د"> د) الكتلة الذرية للعنصر نفسه<br>
+  </div>
+
+  <div class="question">
+    <p>3. الشرائح النانوية المزروعة في الدماغ تسمح لمرضى الشلل بـ:</p>
+    <input type="radio" name="q3" value="أ"> أ) المشي بالاعتماد على عضلاتهم التالفة<br>
+    <input type="radio" name="q3" value="ب"> ب) رؤية الأشياء البعيدة<br>
+    <input type="radio" name="q3" value="ج"> ج) علاج كسور العظام<br>
+    <input type="radio" name="q3" value="د"> د) التواصل عبر الأجهزة بمجرد التفكير<br>
+  </div>
+
+  <div class="question">
+    <p>4. فكرة عمل خلايا الوقود الحيوي (Biofuel Cells) مستوحاة من:</p>
+    <input type="radio" name="q4" value="أ"> أ) احتراق الخشب<br>
+    <input type="radio" name="q4" value="ب"> ب) حركة الأمواج<br>
+    <input type="radio" name="q4" value="ج"> ج) عملية التنفس الخلوي<br>
+    <input type="radio" name="q4" value="د"> د) الطاقة الشمسية<br>
+  </div>
+
+  <button type="button" onclick="submitExam()">تسليم الامتحان</button>
+</form>
+
+<script>
+// قائمة الطلاب
+const students = {
+  "1233": "محمد احمد",
+  "4567": "محمود حسام",
+  "8910": "زياد احمد"
+};
+
+function checkCode() {
+  const code = document.getElementById('studentCode').value.trim();
+  if (students[code]) {
+    // اظهار الامتحان
+    document.getElementById('loginDiv').style.display = 'none';
+    document.getElementById('examForm').style.display = 'block';
+    document.getElementById('welcomeName').innerText = `أهلاً ${students[code]}`;
+  } else {
+    alert("كود الطالب غير صحيح!");
+  }
+}
+
+function submitExam() {
+  const code = document.getElementById('studentCode').value.trim();
+  const form = document.getElementById('examForm');
+  const answers = new FormData(form);
+
+  let resultText = "طالب: " + students[code] + "\nكود: " + code + "\nإجابات الامتحان:\n";
+  for (let [key, value] of answers.entries()) {
+    resultText += key + ": " + (value || "لم يجب") + "\n";
+  }
+
+  // تحويل الطالب على واتس
+  const phoneNumber = "201020151038"; // رقم مصر بدون صفر أولي
+  const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(resultText)}`;
+  window.open(whatsappLink, "_blank");
+}
+</script>
+
+</body>
+</html>
